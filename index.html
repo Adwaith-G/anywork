@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayal, local workers</title>
-<meta name="description" content="Find a plumber, painter, electrician or coconut climber who lives near you.">
+<title>Handyhood, local workers</title>
+<meta name="description" content="Find a plumber, painter, electrician, coconut climber, tutor or physio who lives near you.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500..800&display=swap">
 <style>
 /* VOICE   occasion: a noisy house on a working day
    IDEA    every repair silences a noise and adds its tool to the tune
-   PICTURE one Kerala house and six working neighbours, then the whole place lit up at night
+   PICTURE one Kerala house and six working neighbours, the professionals upstairs next door, then the whole place lit up at night
    COLOUR  the sky of one day, mint morning to deep green night; work-vest orange for actions
    TYPE    Baloo Chettan 2, round Kerala shop lettering, for everything
    LAYOUT  name in the sky, house in front, words at the left like a caption */
@@ -34,7 +34,7 @@ nav a{text-decoration:none;padding:3px 20px 0;line-height:45px}
 nav .logo{font-size:24px;font-weight:800}
 #sound{min-height:40px;margin:4px;padding:2px 18px 0;border:0;border-radius:20px;background:var(--ink);color:var(--white);font-weight:700;white-space:nowrap}
 
-.story{height:1050vh;height:1050svh}
+.story{height:1237vh;height:1237svh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--mint)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #name{position:absolute;left:0;right:0;top:4vh;text-align:center;white-space:nowrap;font-size:40vw;line-height:1;color:var(--white)}
@@ -96,19 +96,22 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 </head>
 <body>
 <nav aria-label="Main">
-  <a class="logo" href="#top">Ayal</a>
+  <a class="logo" href="#top">Handyhood</a>
   <div class="links"><a href="#near">Find a worker</a><button id="sound" class="snd" aria-pressed="false">Sound off</button></div>
 </nav>
 <main>
 <section class="story" id="top">
   <div class="stage" id="stage">
-    <h1 id="name">AYAL</h1>
+    <h1 id="name">HANDYHOOD</h1>
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="copy" id="c0"><p>The tap drips, the light buzzes, the coconuts are ready. Someone nearby can fix that.</p><button class="btn snd" id="hear" aria-pressed="false">Play with sound</button></div>
     <div class="copy" id="c1"><h2>7:10, the tap</h2><p>Suni lives four doors down and brought a spare washer.</p></div>
     <div class="copy" id="c2"><h2>9:30, the coconuts</h2><p>Rajan climbs. Everyone else stands well back.</p></div>
     <div class="copy" id="c3"><h2>1:00, the wall</h2><p>Biju wants two coats on before the rain.</p></div>
     <div class="copy" id="c4"><h2>6:45, the light</h2><p>It has buzzed since Onam. Meera needs five minutes.</p></div>
+    <div class="copy" id="c6"><h2>7:30, upstairs</h2><p>Not every job needs a ladder. Some need a laptop, a whiteboard or a calculator.</p></div>
+    <div class="copy" id="c7"><h2>Downstairs</h2><p>Anil brings a dead laptop back to life. Reshma has Appooppan lifting his knee again.</p></div>
+    <div class="copy" id="c8"><h2>One floor up</h2><p>Divya makes fractions make sense. Joseph files the street's tax returns.</p></div>
     <div class="copy" id="c5"><h2>Everyone walks home</h2><p>Nobody here lives more than 1 km away.</p></div>
   </div>
 </section>
@@ -123,7 +126,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <div class="map" id="map"><img id="pic" alt="The neighbourhood from above"><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle id="circ" cx="50" cy="50" r="30" fill="#ffffff2e" stroke="#fff" stroke-width=".7"/></svg></div>
 </div></section>
 </main>
-<footer><div class="in"><h2>Ayal</h2><p>Demo page. The people and jobs on it are samples.</p></div></footer>
+<footer><div class="in"><h2>Handyhood</h2><p>Demo page. The people and jobs on it are samples.</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script>
@@ -156,7 +159,11 @@ const snd=(()=>{
     click:t=>{tone(t,.03,.5,1800,700,'square');tone(t+.03,.05,.3,500,200)},
     ping:t=>{tone(t,1.6,.3,hz(10));tone(t+.25,1.4,.14,hz(10))},
     step:t=>noise(t,.05,.22,'lowpass',700,300),
-    ring:t=>{for(const d of[0,.5])for(let i=0;i<8;i++)tone(t+d+i*.04,.05,.16,i%2?1250:980,i%2?1250:980,'triangle')}};
+    ring:t=>{for(const d of[0,.5])for(let i=0;i<8;i++)tone(t+d+i*.04,.05,.16,i%2?1250:980,i%2?1250:980,'triangle')},
+    rise:t=>noise(t,.8,.3,'bandpass',250,2600,.9,.5),
+    keys:t=>{for(let i=0;i<7;i++)noise(t+i*.055+Math.random()*.02,.018,.26,'highpass',3000,3600)},
+    chalk:t=>{for(let i=0;i<3;i++)noise(t+i*.08,.06,.16,'bandpass',3600,4400,7,.01)},
+    beep:t=>{tone(t,.06,.09,2100,2100,'square');tone(t+.11,.06,.09,2100,2100,'square')}};
   const TUNE=[5,,7,,9,,7,10,,9,,7,5,,4,,5,,7,,10,,9,12,,10,,9,7,,5,,];
   const beat=t=>{const s=step%16,w=k=>Q>FIX[k]+.05?vol:0;
     if(w('tap')&&(s===4||s===12||s===15))clink(t,.22*vol);
@@ -182,9 +189,9 @@ const snd=(()=>{
 })();
 
 /* ---------- near you ---------- */
-const TRADES=['Plumber','Coconut climber','Painter','Electrician','Cleaner','Loader'];
+const TRADES=['Plumber','Coconut climber','Painter','Electrician','Cleaner','Loader','Tutor','Physiotherapist','Laptop repair','Accountant'];
 /* sample people: name, trade, house number in the 3D neighbourhood, job wanted by that house */
-const PEOPLE=[['Suni',0,1,'Leaking kitchen tap',0],['Rajan',1,4,'Two palms to climb',1],['Biju',2,6,'Paint a compound wall',2],['Meera',3,2,'Fan that will not start',3],['Latha',4,11,'Clean before a wedding',4],['Shaji',5,9,'Unload a tile lorry',5],['Anwar',0,15,'Blocked sink',0],['Jincy',2,18,'Paint two rooms',2],['Vinod',3,13,'Fit four lights',3],['Prakash',1,23,'One palm near a roof',1],['Thomas',5,27,'Shift a fridge',5],['Deepa',4,31,'Clean a water tank',4]].map(p=>({name:p[0],trade:p[1],h:p[2],job:p[3],need:p[4],km:.4+p[2]*.015}));
+const PEOPLE=[['Suni',0,1,'Leaking kitchen tap',0],['Rajan',1,4,'Two palms to climb',1],['Biju',2,6,'Paint a compound wall',2],['Meera',3,2,'Fan that will not start',3],['Latha',4,11,'Clean before a wedding',4],['Shaji',5,9,'Unload a tile lorry',5],['Anwar',0,15,'Blocked sink',0],['Jincy',2,18,'Paint two rooms',2],['Vinod',3,13,'Fit four lights',3],['Prakash',1,23,'One palm near a roof',1],['Thomas',5,27,'Shift a fridge',5],['Deepa',4,31,'Clean a water tank',4],['Divya',6,3,'Maths tuition for Class 7',6],['Reshma',7,20,'Knee exercises after surgery',7],['Anil',8,22,'Laptop will not start',8],['Joseph',9,25,'File this year\u2019s tax return',9]].map(p=>({name:p[0],trade:p[1],h:p[2],job:p[3],need:p[4],km:.4+p[2]*.015}));
 let mode='help',pick=-1;
 $('trade').innerHTML='<option value="-1">Any job</option>'+TRADES.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
 const faces=[];
@@ -203,20 +210,27 @@ for(const id of['trade','far'])$(id).addEventListener('input',()=>{pick=-1;near(
 
 /* ---------- scroll story ---------- */
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const story=document.querySelector('.story'),stage=$('stage'),END=9;
+const story=document.querySelector('.story'),stage=$('stage'),END=10.6;
+/* the old story pauses at A0 for AL while the upstairs scene plays */
+const A0=6.68,AL=1.6,remap=q=>q<A0?q:q<A0+AL?A0:q-AL;
 const scrollQ=()=>clamp(-story.getBoundingClientRect().top/(story.offsetHeight-stage.offsetHeight))*END;
 const NUTS=[3.2,3.29,3.38,3.46,3.55,3.62],LIT=[...Array(34)].map((_,i)=>7.55+i*.026);
 const EV=[[1.45,'spanner'],[1.6,'spanner'],[1.75,'spanner'],[FIX.tap,'done'],...NUTS.map(t=>[t+.12,'thud']),[FIX.nuts+.1,'done'],[4.35,'roll'],[4.5,'roll'],[4.65,'roll'],[4.8,'roll'],[4.95,'roll'],[FIX.wall,'done'],[FIX.light,'click'],[FIX.light+.06,'done'],[7.25,'ping'],...[...Array(15)].map((_,i)=>[6.98+i*.06,'step'])];
 const SKY=[[0,'a4e6d0'],[2.6,'a8e3ee'],[5.15,'a8e3ee'],[5.65,'ffa981'],[6.5,'ff9772'],[6.95,'0d3d38'],[9,'0d3d38']].map(([q,h])=>[q,[0,2,4].map(i=>parseInt(h.substr(i,2),16))]);
 const show=(id,a,b,c,d,q)=>{const o=ss(a,b,q)*(1-ss(c,d,q)),s=$(id).style;s.opacity=o;s.visibility=o>.02?'visible':'hidden'};
 let W=1,H=1,tall=false,was=0;
-const lay=()=>{W=stage.clientWidth;H=stage.clientHeight;tall=W<=1000||W/H<1.1;const c=document.createElement('canvas').getContext('2d');c.font='800 100px "Baloo Chettan 2",sans-serif';$('name').style.fontSize=Math.min(W*.95/c.measureText('AYAL').width*100,H*.86)+'px'};
+const lay=()=>{W=stage.clientWidth;H=stage.clientHeight;tall=W<=1000||W/H<1.1;const c=document.createElement('canvas').getContext('2d');c.font='800 100px "Baloo Chettan 2",sans-serif';const two=W/H<.85,n=$('name');n.innerHTML=two?'HANDY<br>HOOD':'HANDYHOOD';n.style.fontSize=Math.min(W*.95/c.measureText(two?'HANDY':'HANDYHOOD').width*100,H*(two?.4:.86))+'px'};
 const page=q=>{
   show('c0',-2,-1,.45,.65,q);show('c1',1,1.2,2.05,2.25,q);show('c2',2.65,2.85,3.75,3.95,q);show('c3',4.2,4.4,5.15,5.35,q);show('c4',5.65,5.85,6.45,6.6,q);show('c5',7.2,7.45,9.5,10,q);
   $('name').style.transform=`translateY(${-ss(.4,1.1,q)*110}vh)`;
   stage.style.backgroundColor=`rgb(${[0,1,2].map(i=>Math.round(key(q,SKY.map(k=>[k[0],k[1][i]])))).join()})`;
   if(Math.abs(q-was)<.9){for(const[e,k]of EV)if((was<e)!==(q<e))snd.play(k);LIT.forEach((e,i)=>{if((was<e)!==(q<e)&&i%2===0)snd.note(3+i/2-(i>16?5:0))})}
   was=q};
+const EV2=[[A0+.04,'rise'],[A0+.13,'click'],[A0+.22,'click'],[A0+.45,'keys'],[A0+.52,'spanner'],[A0+.6,'keys'],[A0+.72,'done'],[A0+.92,'chalk'],[A0+1,'chalk'],[A0+1.08,'beep'],[A0+1.18,'chalk'],[A0+1.26,'done']],NIGHT=[24,45,78];
+let wasU=0;
+const upPage=q=>{const x=q-A0;show('c6',A0+.04,A0+.14,A0+.3,A0+.38,q);show('c7',A0+.4,A0+.5,A0+.74,A0+.82,q);show('c8',A0+.86,A0+.96,A0+1.28,A0+1.36,q);
+  const w=ss(0,.3,x)*(1-ss(1.3,1.6,x));if(w>0)stage.style.backgroundColor=`rgb(${[0,1,2].map(i=>Math.round(mix(key(A0,SKY.map(k=>[k[0],k[1][i]])),NIGHT[i],w))).join()})`;
+  if(Math.abs(q-wasU)<.9)for(const[e,k]of EV2)if((wasU<e)!==(q<e))snd.play(k);wasU=q};
 
 const boot=()=>{
 const T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -410,6 +424,63 @@ const PN=40,PS=[];{let g=0;while(PS.length<PN&&g++<4000){const a=rnd()*6.283,r=5
 const pt=inst(new T.CylinderGeometry(.06,.1,2.6,10).translate(0,1.3,0),std('#a98a68'),PS.length),pl=inst(fronds(9,7,1.05).translate(0,2.6,0),leaf,PS.length);
 const wave=new T.Mesh(new T.RingGeometry(.975,1,140),new T.MeshBasicMaterial({color:'#fff',transparent:true,side:T.DoubleSide}));wave.rotation.x=-Math.PI/2;wave.position.y=.05;scene.add(wave);
 
+/* upstairs: a two-storey block on the street, cut open at the front, where the professionals work */
+const BI=7,BH=HS[BI],B=new T.Group();B.position.set(BH.x,0,BH.z);B.rotation.y=-.2;scene.add(B);
+const UG=.12,UF=1.55,U1=UG+UF,U2=U1+UF;
+const sign=(t,bg,fg)=>std('#fff',{roughness:.6,map:paint(512,76,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font='800 48px "Baloo Chettan 2",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.6)})});
+const tube=new T.MeshBasicMaterial({color:'#fffbe8'});
+const L0=new T.PointLight('#ffeccc',0,4.5,1.5),L2=new T.PointLight('#ffeccc',0,4.5,1.5);L0.position.set(0,UG+1.2,.35);L2.position.set(0,U1+1.2,.35);B.add(L0,L2);
+{const wall=std('#efe6d2',{roughness:.95}),slab=std('#d6ccb6',{roughness:.9});
+ mesh(box(3.4,.17,2.2),std('#8d8a84',{roughness:.95}),B,0,.035,.08);
+ for(const y of[U1,U2])mesh(box(3.08,.1,1.84),slab,B,0,y-.05,0);
+ for(const x of[-1.5,1.5])mesh(box(.08,U2-UG,1.84),wall,B,x,(UG+U2)/2,0);
+ mesh(box(3.08,U2-UG,.08),wall,B,0,(UG+U2)/2,-.88);
+ for(const y of[UG,U1])mesh(box(.05,UF-.1,1.72),wall,B,0,y+(UF-.1)/2,.02);
+ [['#f7f4ee',-.74,UG],['#bfe8dc',.74,UG],['#ffe08a',-.74,U1],['#c9d6e8',.74,U1]].forEach(([c,x,y])=>mesh(box(1.4,UF-.12,.02),std(c,{roughness:.9}),B,x,y+(UF-.1)/2,-.83));
+ for(const[x,z,w,l]of[[0,.9,3.08,.06],[0,-.9,3.08,.06],[-1.52,0,.06,1.84],[1.52,0,.06,1.84]])mesh(box(w,.26,l),wall,B,x,U2+.13,z);
+ mesh(new T.CylinderGeometry(.3,.3,.5,24),std('#253336',{roughness:.5}),B,-.85,U2+.25,-.45);
+ [['LAPTOP & PHONE','#1f6fd1','#fff',-.74,U1],['PHYSIOTHERAPY','#14907a','#fff',.74,U1],['TUITION','#f2b632','#3a2400',-.74,U2],['TAX & ACCOUNTS','#5b4bb7','#fff',.74,U2]].forEach(([n,bg,fg,x,y])=>{mesh(box(1.36,.2,.03),sign(n,bg,fg),B,x,y-.22,.91);const m=mesh(box(.5,.03,.05),tube,B,x,y-.13,-.25);m.castShadow=false});
+ /* laptop and phone repair */
+ const top=std('#9c7a55'),grey=std('#5d6670'),cx=-.74;
+ mesh(box(1,.04,.42),top,B,cx,UG+.5,.02);for(const x of[-.46,.46])for(const z of[-.17,.17])mesh(box(.04,.5,.04),grey,B,cx+x,UG+.25,.02+z);
+ mesh(box(.34,.02,.24),std('#3b3f46'),B,cx-.05,UG+.53,0);
+ mesh(box(.3,.006,.2),std('#fff',{map:paint(256,170,(x,w,h)=>{x.fillStyle='#1d7a46';x.fillRect(0,0,w,h);x.strokeStyle='#d8b45a';x.lineWidth=2;for(let i=0;i<14;i++){x.beginPath();x.moveTo(rnd()*w,rnd()*h);x.lineTo(rnd()*w,rnd()*h);x.stroke()}x.fillStyle='#16191d';for(const[a,b,c,e]of[[40,40,60,46],[130,60,40,40],[190,30,36,70],[60,110,90,30]])x.fillRect(a,b,c,e);x.fillStyle='#c9ced4';x.fillRect(110,120,50,24)}),roughness:.5}),B,cx-.05,UG+.543,0);
+ for(const[x,c]of[[.28,'#16191d'],[.36,'#e9e5dc']])mesh(box(.06,.012,.12),std(c),B,cx+x,UG+.527,-.05);
+ {const a=mesh(new T.CylinderGeometry(.008,.008,.32,8),grey,B,cx+.38,UG+.68,-.1);a.rotation.z=.3;mesh(new T.ConeGeometry(.06,.08,16,1,true),std('#1f6fd1',{side:T.DoubleSide}),B,cx+.32,UG+.83,-.08).rotation.z=-.8;const b=mesh(new T.SphereGeometry(.025,10,8),tube,B,cx+.3,UG+.8,-.07);b.castShadow=false}
+ for(const y of[.9,1.2]){mesh(box(1.2,.03,.22),top,B,cx,UG+y,-.72);for(let i=0;i<5;i++)mesh(box(.12,.16,.1),std(['#1f6fd1','#e5371f','#f2b632','#3b3f46','#1f9e8f'][(i+y*10)%5|0]),B,cx-.48+i*.24,UG+y+.095,-.72)}
+ /* physiotherapy */
+ const p=.74,steel=std('#c9d1d6',{metalness:.8,roughness:.3});
+ mesh(box(.75,.012,1.2),std('#3c6fb0',{roughness:.9}),B,p,UG+.006,.05);
+ for(const x of[-.24,.24]){for(const z of[-.42,.48])mesh(new T.CylinderGeometry(.015,.015,.5,10),steel,B,p+x,UG+.25,z);const r=mesh(new T.CylinderGeometry(.016,.016,.92,10),steel,B,p+x,UG+.5,.03);r.rotation.x=Math.PI/2}
+ mesh(new T.SphereGeometry(.17,24,18),std('#ff7a59',{roughness:.4}),B,p+.5,UG+.17,-.55);
+ mesh(new T.PlaneGeometry(.36,.5),std('#fff',{map:paint(256,356,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#14907a';x.font='800 44px "Baloo Chettan 2",sans-serif';x.textAlign='center';x.fillText('KNEE',w/2,52);x.strokeStyle='#14907a';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(110,90);x.lineTo(150,200);x.lineTo(110,320);x.stroke();x.strokeStyle='#ff7a59';x.lineWidth=5;x.beginPath();x.arc(150,200,26,0,7);x.stroke()})}),B,p-.4,UG+.95,-.815);
+ /* tuition */
+ const tx=-.74;mesh(box(1,.6,.03),std('#d7dde2'),B,tx+.05,U1+.95,-.83);
+ mesh(new T.PlaneGeometry(.94,.54),std('#fff',{roughness:.3,map:paint(512,294,(x,w,h)=>{x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);x.fillStyle='#1f4fbf';x.font='700 84px "Baloo Chettan 2",sans-serif';x.fillText('\u00bd + \u00bc = \u00be',40,120);x.strokeStyle='#1f4fbf';x.lineWidth=5;x.beginPath();x.arc(400,210,56,0,7);x.moveTo(400,154);x.lineTo(400,266);x.moveTo(344,210);x.lineTo(456,210);x.stroke();x.fillStyle='#e5371f88';x.beginPath();x.moveTo(400,210);x.arc(400,210,56,-Math.PI/2,Math.PI);x.fill()})}),B,tx+.05,U1+.95,-.813);
+ mesh(box(.42,.03,.3),top,B,tx-.3,U1+.36,0);for(const x of[-.18,.18])mesh(box(.03,.36,.26),grey,B,tx-.3+x,U1+.18,0);
+ mesh(box(.26,.03,.26),top,B,tx-.3,U1+.22,.32);mesh(new T.CylinderGeometry(.03,.04,.22,10),grey,B,tx-.3,U1+.11,.32);
+ mesh(box(.2,.015,.14),std('#f4f1e8'),B,tx-.32,U1+.383,-.02);
+ /* tax and accounts */
+ const ax=.74;mesh(box(.95,.04,.45),top,B,ax,U1+.5,-.04);for(const x of[-.43,.43])mesh(box(.04,.5,.4),grey,B,ax+x,U1+.25,-.04);
+ for(let i=0;i<4;i++)mesh(box(.26,.04,.2),std(['#e5371f','#f2b632','#1f6fd1','#3c9a52'][i]),B,ax-.3,U1+.54+i*.042,.07);
+ mesh(box(.12,.015,.16),std('#2b2f36'),B,ax-.22,U1+.528,-.1);
+ mesh(box(.3,.012,.1),std('#2b2f36'),B,ax+.08,U1+.526,-.12);
+ {const mo=mesh(box(.44,.28,.02),std('#16191d'),B,ax+.34,U1+.78,.02);mo.rotation.y=.55;mesh(box(.04,.14,.04),grey,B,ax+.34,U1+.59,.02)}
+ mesh(box(.32,.03,.32),grey,B,ax,U1+.3,-.42);mesh(box(.32,.36,.03),grey,B,ax,U1+.5,-.6);mesh(new T.CylinderGeometry(.025,.025,.3,8),grey,B,ax,U1+.15,-.42);
+ mesh(box(.36,.7,.32),std('#9aa3ad'),B,ax+.5,U1+.35,-.62);
+ mesh(new T.CylinderGeometry(.11,.11,.02,24),std('#fff'),B,ax-.35,U1+1.15,-.81).rotation.x=Math.PI/2}
+const grey=std('#d9d5cc',{roughness:.6});
+const PRO=[
+ person({fem:1,skin:'#a8714c',shirt:cloth('#d6457a'),sleeve:.5,lower:'pants',cloth:cloth('#f3e3c4')}),
+ person({fem:1,skin:'#b98058',shirt:cloth('#1f9e8f'),sleeve:.3,lower:'pants',cloth:cloth('#1f9e8f'),shoe:1}),
+ person({skin:'#9a6440',shirt:cloth('#2b2f36'),sleeve:.3,lower:'pants',cloth:cloth('#3b5a85'),shoe:1,tool:'driver'}),
+ person({skin:'#8f5b3a',shirt:cloth('#f4f6fb',{check:'#9bb6dc',n:18}),collar:1,sleeve:.95,lower:'pants',cloth:cloth('#3a3f4a'),shoe:1,tash:.9})];
+const [tutor,physio,tech,acct]=PRO;
+const kid=person({skin:'#b07b52',shirt:cloth('#ffffff'),sleeve:.3,lower:'pants',cloth:cloth('#26386b'),shoe:1});
+const gramp=person({skin:'#a36b45',shirt:cloth('#f3efe4'),sleeve:.46,collar:1,cloth:cloth('#fffaf0',{hem:'#d9a431'}),fold:1,tash:1.1});
+gramp.userData.head.traverse(o=>{if(o.material===dark)o.material=grey});
+{const h=acct.userData.head,m=std('#222',{roughness:.3});for(const x of[-.045,.045])mesh(new T.TorusGeometry(.032,.0045,8,24),m,h,x,.022,.145);mesh(box(.026,.005,.005),m,h,0,.026,.15)}
+for(const[d,x,y,z,r,sc]of[[tutor,-.39,U1,-.55,-1,.97],[physio,1.24,UG,.15,-1.3,.97],[tech,-.79,UG,-.32,0,.97],[acct,.74,U1,-.42,0,.97],[kid,-1.04,U1,.34,Math.PI,.72],[gramp,.74,UG,.05,0,.95]]){B.add(d);d.position.set(x,y,z);d.rotation.y=r;d.scale.setScalar(sc)}
 const O=new T.Object3D(),P=V(),L1=new T.Color(),pop=t=>t<=0?.0001:t>=1?1:1+2.2*(t-1)**3+1.2*(t-1)**2;
 /* path: [time, x, z, facing]; a person walks whichever leg of it the scroll is on */
 const walk=(d,q,k)=>{rest(d);let i=0;while(i<k.length-1&&q>=k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,k.length-1)],u=b===a?0:clamp((q-a[0])/(b[0]-a[0])),dx=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dz);
@@ -422,6 +493,24 @@ const reach=(d,i,x,y,z,w=1)=>{const s=d.userData.s;s.world[i]=V(x,y,z);s.w[i]=w}
 const home=(n,t)=>{const h=HS[n];return[t,h.x*.83,h.z*.83,0]};
 const day=n=>{/* 0 noon, 1 evening, 2 night */
   const e=clamp(n),k=clamp(n-1);sun.intensity=mix(mix(2.3,1.7,e),.62,k);sun.color.set('#fff6e6').lerp(L1.set('#ff9a5c'),e).lerp(L1.set('#8fc4e6'),k);const ev=mix(mix(.72,.5,e),.2,k);for(const m of mats)m.envMapIntensity=ev};
+const rw=(d,i,x,y,z,w=1)=>{const p=B.localToWorld(V(x,y,z));reach(d,i,p.x,p.y,p.z,w)};
+const crew=(q,t)=>{const m=still?0:1;B.updateMatrixWorld(true);
+  {const s=tech.userData.s,c=Math.sin(t*3)*m;rest(tech);s.lean=.25;s.nod=.4;rw(tech,1,-.77+c*.03,UG+.57,.01+.02*Math.cos(t*2.3)*m);rw(tech,0,-.9,UG+.56,.04)}
+  {const s=gramp.userData.s,c=Math.sin(t*1.4)*m;rest(gramp);s.f=[[-.07,Math.max(0,c)*.13,Math.max(0,c)*.1],[.07,Math.max(0,-c)*.13,Math.max(0,-c)*.1]];rw(gramp,0,.5,UG+.51,.06);rw(gramp,1,.98,UG+.51,.06);s.lean=.06;s.nod=-.04;s.grin=q>A0+.6}
+  {const s=physio.userData.s;rest(physio);rw(physio,0,.9,UG+.6,-.04);rw(physio,1,.92,UG+.46,.16);s.lean=.15;s.look=.25;s.grin=true}
+  {const s=kid.userData.s,r=still?0:ss(.4,.8,Math.sin(t*.8));rest(kid);s.drop=-.25;s.f=[[-.09,0,.27],[.09,0,.27]];rw(kid,0,-1.1,U1+.39,0);s.h[1]=[.16,1.12,.06];rw(kid,1,-.99,U1+.39,-.02,1-r);s.grin=r>.5;s.nod=-.1*r}
+  {const s=tutor.userData.s;rest(tutor);rw(tutor,0,-.74+.16*Math.sin(t*1.1)*m,U1+1+.06*Math.sin(t*2.3)*m,-.8);s.h[1]=[.15,.62,.18];s.look=.55;s.grin=true}
+  {const s=acct.userData.s;rest(acct);s.drop=-.25;s.f=[[-.1,0,.28],[.1,0,.28]];rw(acct,1,.82,U1+.535+.012*Math.max(0,Math.sin(t*20))*m,-.12);rw(acct,0,.52+.01*Math.sin(t*7)*m,U1+.54,-.1);s.lean=.1;s.nod=.18+.12*Math.sin(t*.5)*m;s.grin=Math.sin(t*.5)>.7}
+  for(const d of[...PRO,kid,gramp])rig(d,t)};
+const uT=V(),uP=V(),uQ=new T.Quaternion();
+const upstairs=(q,t)=>{const x=q-A0;B.visible=x>=0;if(x<0)return;
+  B.scale.set(1,Math.max(.0001,pop((x-.02)/.25)),1);L0.intensity=5*ss(.12,.15,x);L2.intensity=5*ss(.21,.24,x);crew(q,t);
+  const w=ss(0,.3,x)*(1-ss(1.42,1.6,x));if(w<=0)return;
+  const k=(...a)=>key(x,a),az=B.rotation.y+k([.3,.3],[.4,.12],[.75,.05],[.85,-.06],[1.3,-.14]),el=k([.3,.14],[.4,.05],[.75,.05],[.85,.09],[1.3,.09],[1.5,.55]),ty=k([.3,1.75],[.4,.86],[.75,.86],[.85,2.42],[1.3,2.42],[1.5,1.6]),vh=k([.3,4.3],[.4,tall?1.75:2.1],[1.3,tall?1.75:2.1],[1.5,6]),vw=k([.3,4.4],[.4,tall?3.3:4.7],[1.3,tall?3.3:4.7],[1.5,9]);
+  B.localToWorld(uT.set(0,ty,.15));const dist=Math.max(vh,vw/aspect)/.5359;uP.copy(cam.position);uQ.copy(cam.quaternion);
+  cam.position.set(uT.x+dist*Math.sin(az)*Math.cos(el),uT.y+dist*Math.sin(el),uT.z+dist*Math.cos(az)*Math.cos(el));cam.lookAt(uT);
+  cam.position.lerpVectors(uP,cam.position.clone(),w);cam.quaternion.slerpQuaternions(uQ,cam.quaternion.clone(),w);
+  day(mix(ss(4.9,5.8,A0)+ss(6.1,7,A0),2,w));stars.material.opacity=mix(stars.material.opacity,.9,w)};
 let aspect=1.7,dripN=0;
 const pose=(q,t)=>{
   day(ss(4.9,5.8,q)+ss(6.1,7,q));
@@ -459,10 +548,10 @@ const pose=(q,t)=>{
   /* neighbourhood */
   const g=ss(6.7,7.3,q);land.visible=g>0;land.scale.set(mix(.27,1,g),1,mix(.27,1,g));
   const town=q>6.85;hb.visible=hr.visible=hw.visible=hd.visible=hg.visible=pt.visible=pl.visible=town;
-  if(town){HS.forEach((h,i)=>{const s=h.s*pop((q-6.8-h.r*.032)/.22);O.position.set(h.x,-.04,h.z);O.rotation.set(0,h.ry,0);O.scale.setScalar(s);O.updateMatrix();hb.setMatrixAt(i,O.matrix);hr.setMatrixAt(i,O.matrix);const lit=q>LIT[i];
+  if(town){HS.forEach((h,i)=>{const s=i===BI?.0001:h.s*pop((q-6.8-h.r*.032)/.22);O.position.set(h.x,-.04,h.z);O.rotation.set(0,h.ry,0);O.scale.setScalar(s);O.updateMatrix();hb.setMatrixAt(i,O.matrix);hr.setMatrixAt(i,O.matrix);const lit=q>LIT[i];
       [[-.58,.62,.81,0],[.58,.62,.81,0],[.935,.62,0,1.571]].forEach((w,k)=>{O.position.set(w[0]*s,w[1]*s,w[2]*s).applyAxisAngle(V(0,1,0),h.ry);O.position.x+=h.x;O.position.z+=h.z;O.rotation.y=h.ry+w[3];O.updateMatrix();hw.setMatrixAt(i*3+k,O.matrix);hw.setColorAt(i*3+k,lit?ON:OFF)});
-      O.position.set(0,.31*s,.81*s).applyAxisAngle(V(0,1,0),h.ry);O.position.x+=h.x;O.position.z+=h.z;O.rotation.y=h.ry;O.updateMatrix();hd.setMatrixAt(i,O.matrix);O.position.set(0,0,1.15*s).applyAxisAngle(V(0,1,0),h.ry);O.position.set(O.position.x+h.x,-.02+i*.0004,O.position.z+h.z);O.scale.setScalar(Math.max(.0001,ss(LIT[i],LIT[i]+.12,q)));O.updateMatrix();hg.setMatrixAt(i,O.matrix);O.scale.setScalar(s)});
-    PS.forEach((p,i)=>{O.position.set(p.x,-.04,p.z);O.rotation.set(0,p.ry,0);O.scale.setScalar(p.s*pop((q-6.8-p.r*.032)/.22));O.updateMatrix();pt.setMatrixAt(i,O.matrix);pl.setMatrixAt(i,O.matrix)});
+      O.position.set(0,.31*s,.81*s).applyAxisAngle(V(0,1,0),h.ry);O.position.x+=h.x;O.position.z+=h.z;O.rotation.y=h.ry;O.updateMatrix();hd.setMatrixAt(i,O.matrix);O.position.set(0,0,1.15*s).applyAxisAngle(V(0,1,0),h.ry);O.position.set(O.position.x+h.x,-.02+i*.0004,O.position.z+h.z);O.scale.setScalar(Math.max(.0001,i===BI?0:ss(LIT[i],LIT[i]+.12,q)));O.updateMatrix();hg.setMatrixAt(i,O.matrix);O.scale.setScalar(s)});
+    PS.forEach((p,i)=>{O.position.set(p.x,-.04,p.z);O.rotation.set(0,p.ry,0);O.scale.setScalar(Math.hypot(p.x-BH.x,p.z-BH.z)<2.4?.0001:p.s*pop((q-6.8-p.r*.032)/.22));O.updateMatrix();pt.setMatrixAt(i,O.matrix);pl.setMatrixAt(i,O.matrix)});
     for(const m of[hb,hr,hw,hd,hg,pt,pl])m.instanceMatrix.needsUpdate=true;hw.instanceColor.needsUpdate=true}
   const wv=clamp((q-7.25)/.9);wave.visible=wv>0&&wv<1;wave.scale.setScalar(mix(2,16.2,wv));wave.material.opacity=1-wv*.5;
   /* camera */
@@ -476,13 +565,14 @@ const pose=(q,t)=>{
 };
 let sharp=1.75,slow=0,ticks=0;
 let q=scrollQ(),seen=true,start=performance.now(),last=start;
-const draw=now=>{const o=pose(q,(now-start)/1000);cam.setViewOffset(W,H,-o[0]*W,-o[1]*H,W,H);page(q);gl.render(scene,cam)};
+const draw=now=>{const r=remap(q),tt=(now-start)/1000,o=pose(r,tt);upstairs(q,tt);cam.setViewOffset(W,H,-o[0]*W,-o[1]*H,W,H);page(r);upPage(q);gl.render(scene,cam)};
 const fit=()=>{lay();aspect=W/H;gl.setPixelRatio(Math.min(devicePixelRatio,sharp));gl.setSize(W,H,false);cam.aspect=aspect;draw(performance.now())};
 /* pictures for the map section, taken from the same models */
 const photos=()=>{
   gl.setPixelRatio(1);aspect=cam.aspect=1;pose(6.8,0);day(0);cam.clearViewOffset();const vis=scene.children.map(o=>o.visible);
   gl.setSize(320,402,false);cam.aspect=320/402;scene.children.forEach(o=>{if(!o.isLight)o.visible=false});lamp.intensity=0;
   D.forEach((d,i)=>{d.visible=true;d.position.set(0,0,0);d.rotation.set(0,.3,0);d.scale.setScalar(1);rest(d);d.userData.s.grin=true;d.userData.s.look=-.2;if(i===5)d.userData.s.h=[[-.17,.64,.21],[.17,.64,.21]];else d.userData.s.h[1]=[.24,.78,.16];rig(d,1);cam.position.set(0,.98,1.75);cam.lookAt(0,.84,0);cam.updateProjectionMatrix();gl.render(scene,cam);faces[i]=gl.domElement.toDataURL('image/png');d.visible=false});
+  PRO.forEach((d,j)=>{const p=d.position.clone(),r=d.rotation.y,sc=d.scale.x;scene.add(d);d.visible=true;d.position.set(0,0,0);d.rotation.set(0,.3,0);d.scale.setScalar(1);rest(d);d.userData.s.grin=true;d.userData.s.look=-.2;d.userData.s.h[1]=[.24,.78,.16];rig(d,1);cam.position.set(0,.98,1.75);cam.lookAt(0,.84,0);cam.updateProjectionMatrix();gl.render(scene,cam);faces[6+j]=gl.domElement.toDataURL('image/png');B.add(d);d.position.copy(p);d.rotation.set(0,r,0);d.scale.setScalar(sc)});
   scene.children.forEach((o,i)=>o.visible=vis[i]);pose(8.6,0);day(0);D.forEach(d=>d.visible=false);stars.visible=flies.visible=hg.visible=false;lamp.intensity=0;glass.emissiveIntensity=0;for(let i=0;i<N*3;i++)hw.setColorAt(i,OFF);hw.instanceColor.needsUpdate=true;
   gl.setSize(1100,1100,false);cam.aspect=1;cam.position.set(0,58,24);cam.lookAt(0,0,0);cam.zoom=1.0;cam.updateProjectionMatrix();cam.updateMatrixWorld();gl.render(scene,cam);$('pic').src=gl.domElement.toDataURL('image/png');
   const at=(x,z)=>{P.set(x,.6,z).project(cam);return[50+P.x*50,50-P.y*50]};
@@ -491,15 +581,15 @@ const photos=()=>{
   cam.zoom=1};
 const frame=now=>{
   if(seen){const to=scrollQ();q=still?to:q+(to-q)*(1-Math.exp(-(now-last)/130));if(Math.abs(to-q)<.0004)q=to;draw(now)}
-  if(ticks%10===0)snd.at(q,seen);
+  if(ticks%10===0)snd.at(remap(q),seen);
   slow+=(Math.min(now-last,80)-slow)*.05;if(++ticks%60===0&&seen&&slow>21&&sharp>1.25){sharp=Math.max(1.25,Math.min(devicePixelRatio,sharp)-.25);fit()}
   last=now;requestAnimationFrame(frame)};
-photos();near();fit();
+crew(A0+.5,0);photos();near();fit();
 const ro=new ResizeObserver(fit);ro.observe(stage);
 const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});io.observe(stage);
 requestAnimationFrame(frame);
 };
-const flat=()=>{$('gl').remove();$('map').remove();near();const f=()=>{lay();page(scrollQ())};addEventListener('scroll',f,{passive:true});f()};
+const flat=()=>{$('gl').remove();$('map').remove();near();const f=()=>{lay();const q=scrollQ();page(remap(q));upPage(q)};addEventListener('scroll',f,{passive:true});f()};
 Promise.race([document.fonts.load('800 100px "Baloo Chettan 2"').catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{try{boot()}catch(e){console.error(e);flat()}});
 }
 </script>
